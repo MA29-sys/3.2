@@ -31,6 +31,10 @@ Nie zachowano rzeczywistych plików wynikowych rund 1–5 ani powtórki, orygina
 
 Obsługa błędów zapisu jest obecna w aplikacji, lecz została dopracowana przez asystenta w tej sesji; nie stanowi dowodu, że wymagany blok został wykonany własnoręcznie przez ucznia.
 
+### Sprawdzenie interfejsu
+
+1 grudnia 2026 r. uruchomiono aplikację i potwierdzono widoczność pola tytułu, pola treści, przycisku zapisu i listy notatek. Nie zapisano notatek w aplikacji ani nie sprawdzono odmowy dostępu; smoke test warstwy plikowej jest opisany w [`dziennik.md`](./dziennik.md). To sprawdzenie interfejsu wykonał asystent i nie jest zapisem rundy promptowej ani samodzielnego testu ucznia.
+
 ### Zadanie 3.4
 
-Analiza trzech błędów i uczciwy zapis dostępnych sprawdzeń są w [`rozbierz-to.md`](./rozbierz-to.md) i [`dziennik.md`](./dziennik.md). Test GUI oraz test odmowy dostępu nadal wymagają ręcznego wykonania.
+Analiza trzech błędów i uczciwy zapis dostępnych sprawdzeń są w [`rozbierz-to.md`](./rozbierz-to.md) i [`dziennik.md`](./dziennik.md). Uruchomiono GUI, ale test zapisu notatki w oknie i test odmowy dostępu nadal nie zostały wykonane.
