@@ -1,9 +1,124 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:notatnik"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d"
         x:Class="notatnik.MainWindow"
-        Title="notatnik">
-    Welcome to Avalonia!
+        x:DataType="local:MainWindow"
+        Title="Notatnik"
+        Width="1000"
+        Height="700"
+        MinWidth="720"
+        MinHeight="520"
+        Background="#F4F6FA">
+    <Grid ColumnDefinitions="*,360" Margin="28">
+        <Border Grid.Column="0"
+                Background="White"
+                CornerRadius="16"
+                Padding="28"
+                Margin="0,0,20,0">
+            <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Nowa notatka"
+                               FontSize="26"
+                               FontWeight="SemiBold"
+                               Foreground="#182230" />
+                    <TextBlock Text="Zapisz swoje pomysły i wróć do nich później."
+                               FontSize="14"
+                               Foreground="#667085" />
+                </StackPanel>
+
+                <TextBlock Grid.Row="1"
+                           Text="Tytuł"
+                           FontWeight="Medium"
+                           Foreground="#344054"
+                           Margin="0,28,0,8" />
+                <TextBox x:Name="TitleInput"
+                         Grid.Row="2"
+                         PlaceholderText="Wpisz tytuł notatki"
+                         Padding="12"
+                         FontSize="15"
+                         CornerRadius="8" />
+
+                <StackPanel Grid.Row="3" Margin="0,20,0,0" Spacing="8">
+                    <TextBlock Text="Treść"
+                               FontWeight="Medium"
+                               Foreground="#344054" />
+                    <TextBox x:Name="ContentInput"
+                             PlaceholderText="Zacznij pisać..."
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             VerticalContentAlignment="Top"
+                             Padding="12"
+                             FontSize="15"
+                             CornerRadius="8" />
+                </StackPanel>
+
+                <Grid Grid.Row="4" ColumnDefinitions="*,Auto" Margin="0,20,0,0">
+                    <TextBlock x:Name="StatusText"
+                               VerticalAlignment="Center"
+                               TextWrapping="Wrap"
+                               Foreground="#667085"
+                               Margin="0,0,12,0" />
+                    <Button x:Name="SaveButton"
+                            Grid.Column="1"
+                            Content="Zapisz notatkę"
+                            Click="SaveButton_OnClick"
+                            Padding="20,12"
+                            Background="#4257D6"
+                            Foreground="White"
+                            CornerRadius="8"
+                            FontWeight="SemiBold" />
+                </Grid>
+            </Grid>
+        </Border>
+
+        <Border Grid.Column="1"
+                Background="White"
+                CornerRadius="16"
+                Padding="24">
+            <Grid RowDefinitions="Auto,*">
+                <StackPanel Spacing="5" Margin="0,0,0,20">
+                    <TextBlock Text="Zapisane notatki"
+                               FontSize="21"
+                               FontWeight="SemiBold"
+                               Foreground="#182230" />
+                    <TextBlock Text="Twoje notatki są dostępne po ponownym uruchomieniu."
+                               FontSize="13"
+                               TextWrapping="Wrap"
+                               Foreground="#667085" />
+                </StackPanel>
+
+                <ScrollViewer Grid.Row="1">
+                    <ItemsControl ItemsSource="{Binding Notes}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="local:Note">
+                                <Border Background="#F7F8FC"
+                                        CornerRadius="10"
+                                        Padding="14"
+                                        Margin="0,0,0,12">
+                                    <StackPanel Spacing="7">
+                                        <TextBlock Text="{Binding Title}"
+                                                   FontSize="16"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#182230"
+                                                   TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding DisplayDate}"
+                                                   FontSize="12"
+                                                   Foreground="#7A8495" />
+                                        <TextBlock Text="{Binding Content}"
+                                                   FontSize="14"
+                                                   Foreground="#475467"
+                                                   TextWrapping="Wrap"
+                                                   MaxHeight="120" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
 </Window>
