@@ -1,4 +1,4 @@
-# Notatnik — zadanie 3.2
+# Notatnik — zadania 3.2 i 3.4
 
 Projekt utworzony z czystego szablonu Avalonia. Uruchomienie:
 
@@ -20,3 +20,15 @@ Uruchom aplikację, zapisz dwie notatki, otwórz plik wynikowy w edytorze tekstu
 - `rundy/runda-X-powtorka.md`: rezultat jednego ponownego uruchomienia identycznej prośby.
 - W README: obserwacje z powtórki, rekomendacja promptowa producenta używanego modelu, link i data odczytania.
 - Osobny commit dla każdej rundy. Obsługę błędu zapisu dopisz i zatwierdź własnoręcznie.
+
+## Implementacja i weryfikacja
+
+Kod zapisuje wpisy do `notatki.md` w formacie Markdown, z najnowszą notatką na górze. Zapis jest wykonywany przez plik tymczasowy i zastąpienie docelowego pliku, a polskie znaki są kodowane w UTF-8. `dotnet build` oraz smoke test pięciu wpisów przechodzą. Test sprawdził również, że nieznany format pliku jest zgłaszany zamiast ładowany jako pusta lista. Szczegóły i nierozstrzygnięte przypadki są w [`dziennik.md`](./dziennik.md).
+
+### Artefakty eksperymentu promptowego nadal brakują
+
+Nie zachowano rzeczywistych plików wynikowych rund 1–5 ani powtórki, oryginalnych próśb, token countów lub obserwacji z porównania rund. Nie są odtwarzane z pamięci ani zastępowane wymyślonymi danymi; do pełnego wykonania zadania trzeba wykonać eksperyment i zapisać jego wyniki.
+
+### Zadanie 3.4
+
+Analiza trzech błędów i uczciwy zapis dostępnych sprawdzeń są w [`rozbierz-to.md`](./rozbierz-to.md) i [`dziennik.md`](./dziennik.md). Test GUI oraz test odmowy dostępu nadal wymagają ręcznego wykonania.

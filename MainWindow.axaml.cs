@@ -1,21 +1,16 @@
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using Avalonia.Controls;
 
 namespace notatnik;
 
 public partial class MainWindow : Window
 {
-    private static readonly string DataDirectory = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "Notatnik");
-    private static readonly string NotesFilePath = Path.Combine(DataDirectory, "notatki.json");
-    private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
+    private static readonly string NotesFilePath = NotesFileStore.GetDefaultPath();
+    private bool _canSave = true;
+    private bool _isSaving;
 
     public MainWindow()
     {
@@ -36,8 +31,7 @@ public partial class MainWindow : Window
                 return;
             }
 
-            var json = await File.ReadAllTextAsync(NotesFilePath);
-            var savedNotes = JsonSerializer.Deserialize<List<Note>>(json, JsonOptions) ?? [];
+            var savedNotes = await NotesFileStore.LoadAsync(NotesFilePath);
             foreach (var note in savedNotes.OrderByDescending(note => note.CreatedAt))
             {
                 Notes.Add(note);
@@ -48,15 +42,21 @@ public partial class MainWindow : Window
                 : $"Wczytano notatek: {Notes.Count}.";
         }
         catch (Exception exception) when (
-            exception is IOException or UnauthorizedAccessException or JsonException)
+            exception is IOException or UnauthorizedAccessException or FormatException)
         {
             StatusText.Text = $"Nie udało się wczytać notatek: {exception.Message}";
+            _canSave = false;
             SaveButton.IsEnabled = false;
         }
     }
 
     private async void SaveButton_OnClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
+        if (!_canSave || _isSaving)
+        {
+            return;
+        }
+
         var title = TitleInput.Text?.Trim();
         var content = ContentInput.Text ?? string.Empty;
 
@@ -67,26 +67,20 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (string.IsNullOrWhiteSpace(content))
-        {
-            StatusText.Text = "Wpisz treść notatki.";
-            ContentInput.Focus();
-            return;
-        }
-
         var note = new Note
         {
-            Title = title,
+            Title = title.Replace("\r", " ").Replace("\n", " "),
             Content = content,
-            CreatedAt = DateTimeOffset.UtcNow
+            CreatedAt = DateTimeOffset.Now
         };
         var updatedNotes = Notes.Prepend(note).ToList();
 
         try
         {
-            Directory.CreateDirectory(DataDirectory);
-            var json = JsonSerializer.Serialize(updatedNotes, JsonOptions);
-            await File.WriteAllTextAsync(NotesFilePath, json);
+            _isSaving = true;
+            SaveButton.IsEnabled = false;
+            StatusText.Text = "Zapisywanie notatki…";
+            await NotesFileStore.SaveAsync(NotesFilePath, updatedNotes);
 
             Notes.Insert(0, note);
             TitleInput.Text = string.Empty;
@@ -94,19 +88,23 @@ public partial class MainWindow : Window
             StatusText.Text = "Notatka została zapisana.";
         }
         catch (Exception exception) when (
-            exception is IOException or UnauthorizedAccessException)
+            exception is IOException or UnauthorizedAccessException or ArgumentException)
         {
             StatusText.Text = $"Nie udało się zapisać notatki: {exception.Message}";
+        }
+        finally
+        {
+            _isSaving = false;
+            SaveButton.IsEnabled = _canSave;
         }
     }
 }
 
 public sealed class Note
 {
-    public string Title { get; set; } = string.Empty;
-    public string Content { get; set; } = string.Empty;
-    public DateTimeOffset CreatedAt { get; set; }
+    public string Title { get; init; } = string.Empty;
+    public string Content { get; init; } = string.Empty;
+    public DateTimeOffset CreatedAt { get; init; }
 
-    [JsonIgnore]
     public string DisplayDate => CreatedAt.ToLocalTime().ToString("dd.MM.yyyy, HH:mm");
 }
