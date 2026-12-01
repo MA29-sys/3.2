@@ -1,5 +1,7 @@
 # Rozbierz to — przykładowy zapis pliku
 
+Poniższa analiza jest pomocą przygotowaną przez asystenta na podstawie kodu i sprawdzeń opisanych w repozytorium. Nie zastępuje samodzielnego wykonania ćwiczenia przez ucznia.
+
 Analizowany fragment z lekcji używa `System.Timers.Timer`, aktualizuje `StatusText` w obsłudze `Elapsed`, tworzy `SaveFileDialog`, a potem zapisuje zawartość przez `File.WriteAllText`.
 
 ## Trzy pozostałe błędy
